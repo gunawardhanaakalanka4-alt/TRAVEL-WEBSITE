@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wander Lanka | The Pearl of the Indian Ocean</title>
+    
+    <!-- Meta tags for SEO & Social -->
+    <meta name="description" content="Discover Sri Lanka - the perfect travel destination for beaches, wildlife, and rich culture. Plan your epic trip to the pearl of the Indian Ocean.">
+    
+    <!-- Tailwind CSS (Play CDN for No-Node setup) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            900: '#064e3b',
+                        },
+                        amber: {
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        },
+                        dark: {
+                            900: '#0f172a',
+                            800: '#1e293b',
+                            700: '#334155',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Swiper CSS (For TikTok-style sliders) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-dark-900 text-white font-sans antialiased overflow-x-hidden selection:bg-emerald-500 selection:text-white">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6 px-6 lg:px-12 flex justify-between items-center text-white">
+        <a href="#" class="text-2xl font-display font-bold tracking-tight">
+            <span class="text-emerald-400"><i class="fa-solid fa-leaf mr-2"></i>Wander</span>Lanka
+        </a>
+        
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center space-x-8 font-medium">
+            <a href="#discover" class="hover:text-emerald-400 transition-colors">Discover</a>
+            <a href="#trending" class="hover:text-emerald-400 transition-colors">Trending</a>
+            <a href="#experiences" class="hover:text-emerald-400 transition-colors">Experiences</a>
+            <a href="#" class="px-6 py-2.5 rounded-full bg-emerald-500 hover:bg-emerald-600 transition-all shadow-lg hover:shadow-emerald-500/30 btn-glow">
+                Plan Trip
+            </a>
+        </div>
+
+        <!-- Mobile Toggle -->
+        <button id="mobile-menu-btn" class="md:hidden text-2xl focus:outline-none">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-40 bg-dark-900/95 backdrop-blur-xl flex flex-col justify-center items-center space-y-8 text-2xl font-display font-bold transition-transform transform translate-x-full duration-300">
+        <button id="close-menu-btn" class="absolute top-8 right-8 text-3xl">
+            <i class="fa-solid fa-times"></i>
+        </button>
+        <a href="#discover" class="mobile-link text-white hover:text-emerald-400">Discover</a>
+        <a href="#trending" class="mobile-link text-white hover:text-emerald-400">Trending</a>
+        <a href="#experiences" class="mobile-link text-white hover:text-emerald-400">Experiences</a>
+        <a href="#" class="px-8 py-4 rounded-full bg-emerald-500 text-white mt-4">Plan Trip Now</a>
+    </div>
+
+    <!-- Hero Section with Crossfade Slider -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div id="hero-bg-container" class="hero-slider">
+            <!-- Images will be injected by script for smooth looping -->
+        </div>
+        
+        <div class="absolute inset-0 bg-dark-900/40 bg-gradient-to-b from-transparent via-dark-900/20 to-dark-900 z-0"></div>
+        
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto" data-aos="fade-up" data-aos-duration="1000">
+            <span class="inline-block py-1.5 px-4 rounded-full glass mb-4 text-sm font-semibold tracking-wider uppercase backdrop-blur-md border border-white/20 text-emerald-300">
+                #1 Top Travel Destination 2024
+            </span>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-display font-extrabold leading-tight mb-6">
+                Explore The <br />
+                <span class="text-gradient">Pearl Of Indian Ocean</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl mx-auto font-light">
+                From pristine beaches to ancient ruins and lush tea gardens. Experience the magic of Sri Lanka, crafted for the modern wanderer.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#discover" class="px-8 py-4 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold transition-all shadow-lg shadow-emerald-500/30 w-full sm:w-auto btn-glow">
+                    Start Your Journey
+                </a>
+                <a href="#trending" class="px-8 py-4 rounded-full glass hover:bg-white/10 text-white font-bold transition-all flex items-center w-full sm:w-auto">
+                    <i class="fa-solid fa-play mr-2 text-amber-500"></i> Watch Reels
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Now (TikTok / Social Style Feed Slider) -->
+    <section id="trending" class="py-24 bg-dark-900 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl -z-10 translate-x-1/2 -translate-y-1/2"></div>
+        
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="flex justify-between items-end mb-12" data-aos="fade-right">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-display font-bold mb-3"><i class="fa-brands fa-tiktok text-gray-400 mr-3 text-3xl"></i>Trending Experiences</h2>
+                    <p class="text-gray-400">What everyone is talking about right now</p>
+                </div>
+                <!-- Swiper Navigation -->
+                <div class="hidden md:flex gap-3">
+                    <button class="swiper-btn-prev w-12 h-12 rounded-full border border-gray-600 flex items-center justify-center hover:bg-emerald-500 hover:border-emerald-500 transition-colors">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <button class="swiper-btn-next w-12 h-12 rounded-full border border-gray-600 flex items-center justify-center hover:bg-emerald-500 hover:border-emerald-500 transition-colors">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="swiper trendingSwiper" data-aos="fade-up">
+                <div class="swiper-wrapper">
+                    <!-- Slide 1 -->
+                    <div class="swiper-slide swiper-slide-tiktok group h-[450px] md:h-[550px]">
+                        <img src="https://images.unsplash.com/photo-1546255193-ea40ced7f0b9?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Ella Train">
+                        <div class="absolute inset-0 overlay-bottom flex flex-col justify-end p-6">
+                            <div class="flex items-center gap-2 mb-2">
+                                <img src="https://ui-avatars.com/api/?name=Jane&background=10b981&color=fff" class="w-8 h-8 rounded-full border-2 border-white" alt="User">
+                                <span class="text-sm font-medium">@janetravels</span>
+                            </div>
+                            <h3 class="text-xl font-bold font-display mb-1">Ella Odyssey Train 🚂</h3>
+                            <p class="text-sm text-gray-300 mb-3">One of the most scenic train rides in the world! #Ella #SriLanka</p>
+                            <div class="flex gap-4 text-sm font-medium text-gray-300">
+                                <span class="flex items-center gap-1 hover:text-red-400 cursor-pointer transition"><i class="fa-solid fa-heart"></i> 124k</span>
+                                <span class="flex items-center gap-1"><i class="fa-solid fa-comment"></i> 1.2k</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="swiper-slide swiper-slide-tiktok group h-[450px] md:h-[550px]">
+                        <img src="https://images.unsplash.com/photo-1577717903315-1691ae25ab3f?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Surfing">
+                        <div class="absolute inset-0 overlay-bottom flex flex-col justify-end p-6">
+                            <div class="flex items-center gap-2 mb-2">
+                                <img src="https://ui-avatars.com/api/?name=Mark&background=f59e0b&color=fff" class="w-8 h-8 rounded-full border-2 border-white" alt="User">
+                                <span class="text-sm font-medium">@marksurfs</span>
+                            </div>
+                            <h3 class="text-xl font-bold font-display mb-1">Arugam Bay Waves 🏄‍♂️</h3>
+                            <p class="text-sm text-gray-300 mb-3">Catching the sunrise waves. Perfect vibes. #Surfing #ArugamBay</p>
+                            <div class="flex gap-4 text-sm font-medium text-gray-300">
+                                <span class="flex items-center gap-1 hover:text-red-400 cursor-pointer transition"><i class="fa-solid fa-heart"></i> 89k</span>
+                                <span class="flex items-center gap-1"><i class="fa-solid fa-comment"></i> 540</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="swiper-slide swiper-slide-tiktok group h-[450px] md:h-[550px]">
+                        <img src="https://images.unsplash.com/photo-1583011388656-dd25164999ab?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Yala Safari">
+                        <div class="absolute inset-0 overlay-bottom flex flex-col justify-end p-6">
+                            <div class="flex items-center gap-2 mb-2">
+                                <img src="https://ui-avatars.com/api/?name=Wild&background=3b82f6&color=fff" class="w-8 h-8 rounded-full border-2 border-white" alt="User">
+                                <span class="text-sm font-medium">@wildlife_sl</span>
+                            </div>
+                            <h3 class="text-xl font-bold font-display mb-1">Yala Leopards 🐆</h3>
+                            <p class="text-sm text-gray-300 mb-3">Spotted this beauty at Yala National Park. #Safari #Wildlife</p>
+                            <div class="flex gap-4 text-sm font-medium text-gray-300">
+                                <span class="flex items-center gap-1 hover:text-red-400 cursor-pointer transition"><i class="fa-solid fa-heart"></i> 210k</span>
+                                <span class="flex items-center gap-1"><i class="fa-solid fa-comment"></i> 3.1k</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 4 -->
+                    <div class="swiper-slide swiper-slide-tiktok group h-[450px] md:h-[550px]">
+                        <img src="https://images.unsplash.com/photo-1526488807855-3004d41faedf?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Tea Estates">
+                        <div class="absolute inset-0 overlay-bottom flex flex-col justify-end p-6">
+                            <div class="flex items-center gap-2 mb-2">
+                                <img src="https://ui-avatars.com/api/?name=Tea&background=8b5cf6&color=fff" class="w-8 h-8 rounded-full border-2 border-white" alt="User">
+                                <span class="text-sm font-medium">@ceylontea</span>
+                            </div>
+                            <h3 class="text-xl font-bold font-display mb-1">Nuwara Eliya Hills 🍃</h3>
+                            <p class="text-sm text-gray-300 mb-3">Little England hidden in the misty mountains. #NuwaraEliya</p>
+                            <div class="flex gap-4 text-sm font-medium text-gray-300">
+                                <span class="flex items-center gap-1 hover:text-red-400 cursor-pointer transition"><i class="fa-solid fa-heart"></i> 95k</span>
+                                <span class="flex items-center gap-1"><i class="fa-solid fa-comment"></i> 800</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Discover Bento Grid -->
+    <section id="discover" class="py-24 bg-dark-800 relative">
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl -z-10 -translate-x-1/2 translate-y-1/2"></div>
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="text-emerald-400 font-bold tracking-widest uppercase text-sm mb-2 block">Curated Locations</span>
+                <h2 class="text-4xl md:text-5xl font-display font-bold">Must Visit Places</h2>
+            </div>
+            
+            <div class="bento-grid">
+                <!-- Bento 1 - Sigiriya -->
+                <div class="bento-item-1 rounded-3xl overflow-hidden relative group hover-zoom-img-container" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1588096344392-1e9bf4794212?auto=format&fit=crop&w=1200&q=80" alt="Sigiriya" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent flex flex-col justify-end p-8">
+                        <div class="glass w-max px-4 py-1 rounded-full text-xs font-bold mb-3 border border-white/20">Cultural Triangle</div>
+                        <h3 class="text-3xl font-display font-bold mb-2">Sigiriya Rock Fortress</h3>
+                        <p class="text-gray-300 text-sm md:text-base max-w-md hidden group-hover:block transition-all duration-300 transform translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100">Climb the 8th wonder of the world and witness ancient frescoes and breathtaking 360-degree views.</p>
+                    </div>
+                </div>
+
+                <!-- Bento 2 - Galle -->
+                <div class="bento-item-2 rounded-3xl overflow-hidden relative group hover-zoom-img-container" data-aos="fade-left" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1506161406560-eb2192160912?auto=format&fit=crop&w=800&q=80" alt="Galle Fort" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/20 to-transparent flex flex-col justify-end p-6">
+                        <div class="glass w-max px-3 py-1 rounded-full text-xs font-bold mb-2 border border-white/20">South Coast</div>
+                        <h3 class="text-2xl font-display font-bold">Galle Dutch Fort</h3>
+                        <p class="text-gray-300 text-sm mt-1">Cobblestone streets meets coastal vibes.</p>
+                    </div>
+                </div>
+
+                <!-- Bento 3 - Mirissa -->
+                <div class="bento-item-3 rounded-3xl overflow-hidden relative group hover-zoom-img-container" data-aos="fade-up" data-aos-delay="300">
+                    <img src="https://images.unsplash.com/photo-1533052219717-310385bf7751?auto=format&fit=crop&w=600&q=80" alt="Beaches" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-900 to-transparent flex flex-col justify-end p-6">
+                        <h3 class="text-xl font-display font-bold">Mirissa Beach</h3>
+                        <p class="text-gray-300 text-sm mt-1">Whale watching & nightlife.</p>
+                    </div>
+                </div>
+
+                <!-- Bento 4 - Kandy -->
+                <div class="bento-item-4 rounded-3xl overflow-hidden relative group hover-zoom-img-container" data-aos="fade-right" data-aos-delay="400">
+                    <img src="https://images.unsplash.com/photo-1627814466986-9a25b3fac897?auto=format&fit=crop&w=600&q=80" alt="Kandy" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-900 to-transparent flex flex-col justify-end p-6">
+                        <h3 class="text-xl font-display font-bold">Kandy City</h3>
+                        <p class="text-gray-300 text-sm mt-1">Temple of the Sacred Tooth.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experiences (Glassmorphism Cards) -->
+    <section id="experiences" class="py-24 bg-dark-900 relative">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-display font-bold mb-4">Choose Your Vibe</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Whether you're an adrenaline junkie or a peace seeker, we have the perfect experience tailored for you.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="glass-dark p-8 rounded-3xl hover:-translate-y-2 transition-transform duration-300 border-t border-white/10" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-water"></i>
+                    </div>
+                    <h3 class="text-xl font-bold font-display mb-3">Surf & Sun</h3>
+                    <p class="text-gray-400 text-sm mb-6">World-class waves in Arugam Bay, Weligama, and Hikkaduwa. Perfect for beginners and pros.</p>
+                    <a href="#" class="text-emerald-400 font-medium hover:text-emerald-300 transition-colors inline-flex items-center">Explore <i class="fa-solid fa-arrow-right ml-2 text-sm"></i></a>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-dark p-8 rounded-3xl hover:-translate-y-2 transition-transform duration-300 border-t border-white/10" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-500/20 text-amber-500 flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-paw"></i>
+                    </div>
+                    <h3 class="text-xl font-bold font-display mb-3">Wildlife Safari</h3>
+                    <p class="text-gray-400 text-sm mb-6">Spot elusive leopards, herds of elephants, and exotic birds in Yala or Minneriya national parks.</p>
+                    <a href="#" class="text-amber-500 font-medium hover:text-amber-400 transition-colors inline-flex items-center">Explore <i class="fa-solid fa-arrow-right ml-2 text-sm"></i></a>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-dark p-8 rounded-3xl hover:-translate-y-2 transition-transform duration-300 border-t border-white/10" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-500/20 text-blue-400 flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-mountain-sun"></i>
+                    </div>
+                    <h3 class="text-xl font-bold font-display mb-3">Mountain Hikes</h3>
+                    <p class="text-gray-400 text-sm mb-6">Conquer Adam's Peak, wander through Horton Plains, or take the scenic Ella Rock hike.</p>
+                    <a href="#" class="text-blue-400 font-medium hover:text-blue-300 transition-colors inline-flex items-center">Explore <i class="fa-solid fa-arrow-right ml-2 text-sm"></i></a>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="glass-dark p-8 rounded-3xl hover:-translate-y-2 transition-transform duration-300 border-t border-white/10" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-14 h-14 rounded-2xl bg-purple-500/20 text-purple-400 flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-om"></i>
+                    </div>
+                    <h3 class="text-xl font-bold font-display mb-3">Heritage & Culture</h3>
+                    <p class="text-gray-400 text-sm mb-6">Immerse yourself in over 2000 years of history. Temple of the Tooth, Anuradhapura, Polonnaruwa.</p>
+                    <a href="#" class="text-purple-400 font-medium hover:text-purple-300 transition-colors inline-flex items-center">Explore <i class="fa-solid fa-arrow-right ml-2 text-sm"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer CTA -->
+    <section class="py-20 relative overflow-hidden bg-emerald-900/20">
+        <div class="container mx-auto px-6 lg:px-12 text-center relative z-10" data-aos="zoom-in">
+            <h2 class="text-4xl md:text-5xl font-display font-bold mb-6">Ready for the adventure?</h2>
+            <p class="text-gray-300 mb-10 max-w-xl mx-auto">Join thousands of travelers who have experienced the magic of Sri Lanka. Let's plan your dream itinerary.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <input type="email" placeholder="Enter your email" class="px-6 py-4 rounded-full bg-dark-800/80 border border-gray-600 focus:outline-none focus:border-emerald-500 text-white w-full sm:w-80 backdrop-blur-sm">
+                <button class="px-8 py-4 rounded-full bg-emerald-500 hover:bg-emerald-600 transition-colors font-bold shadow-lg w-full sm:w-auto">
+                    Subscribe
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-900 border-t border-gray-800 pt-16 pb-8">
+        <div class="container mx-auto px-6 lg:px-12 grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+            <div>
+                <a href="#" class="text-2xl font-display font-bold tracking-tight inline-block mb-4">
+                    <span class="text-emerald-400"><i class="fa-solid fa-leaf mr-2"></i>Wander</span>Lanka
+                </a>
+                <p class="text-gray-400 text-sm">Experience the best of Sri Lanka. The beautiful landscapes, warm smiles, and spicy flavors await you.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4 font-display">Destinations</h4>
+                <ul class="space-y-2 text-gray-400 text-sm">
+                    <li><a href="#" class="hover:text-emerald-400 transition-colors">Ella & Nuwara Eliya</a></li>
+                    <li><a href="#" class="hover:text-emerald-400 transition-colors">Galle & South Coast</a></li>
+                    <li><a href="#" class="hover:text-emerald-400 transition-colors">Cultural Triangle</a></li>
+                    <li><a href="#" class="hover:text-emerald-400 transition-colors">East Coast Surfing</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4 font-display">Company</h4>
+                <ul class="space-y-2 text-gray-400 text-sm">
+                    <li><a href="#" class="hover:text-emerald-400 transition-colors">About Us</a></li>
+                    <li><a href="#" class="hover:text-emerald-400 transition-colors">Contact</a></li>
+                    <li><a href="#" class="hover:text-emerald-400 transition-colors">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-emerald-400 transition-colors">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4 font-display">Follow Us</h4>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-dark-800 flex items-center justify-center hover:bg-emerald-500 transition-colors social-float" style="animation-delay: 0s;">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-dark-800 flex items-center justify-center hover:bg-blue-600 transition-colors social-float" style="animation-delay: 0.2s;">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-dark-800 flex items-center justify-center hover:bg-pink-500 transition-colors social-float" style="animation-delay: 0.4s;">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="container mx-auto px-6 lg:px-12 text-center text-gray-500 text-sm border-t border-gray-800 pt-8">
+            <p>&copy; 2024 WanderLanka. Developed with ❤️ for Sri Lanka.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
